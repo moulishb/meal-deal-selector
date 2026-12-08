@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Build a meal deal and see how it fits your nutrition goals.">
+  <title>Meal Deal Calculator</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap brand"><span class="brand-icon" aria-hidden="true">✳</span> Meal Deal Calculator</div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <h1 id="title">Build your<br>meal deal<span>.</span></h1>
+        <p>Pick a main, snack and drink. See what’s in your lunch and how it fits your goal.</p>
+      </div>
+      <div class="hero-art"><img src="meal.webp" alt="" width="900" height="600"></div>
+    </section>
+    <div class="layout">
+      <div class="controls">
+        <section class="card" aria-labelledby="goal-heading">
+          <h2 id="goal-heading">Choose your goal</h2>
+          <fieldset id="goals"><legend class="sr-only">Nutrition goal</legend></fieldset>
+          <div class="target">
+            <label for="target">Meal calorie target</label>
+            <div><input id="target" type="number" min="1" max="9999" step="1" required aria-describedby="target-help"> <span>kcal</span></div>
+          </div>
+          <p class="note" id="target-help">Editable example target for this meal.</p>
+        </section>
+        <section class="card" aria-labelledby="meal-heading">
+          <div class="section-heading"><h2 id="meal-heading">Pick your items</h2><button type="button" id="reset" class="text-button">Reset</button></div>
+          <div id="menu"></div>
+          <p class="note">Presets use example values per pack. Choose “Custom item” to use your food label.</p>
+        </section>
+      </div>
+      <aside class="card results" aria-labelledby="results-heading">
+        <h2 id="results-heading">Nutrition summary</h2>
+        <div id="results" aria-live="polite" aria-atomic="true"></div>
+      </aside>
+    </div>
+    <footer>Meal Deal Calculator · Example meal targets for adults</footer>
+  </main>
+</body>
+</html>
