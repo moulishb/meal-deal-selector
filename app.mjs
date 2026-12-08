@@ -26,6 +26,7 @@ menuPicker.innerHTML = categories.map((category, index) => `
           <option value="custom">Custom item</option>
           <option value="none">No ${category.toLowerCase()}</option>
         </select>
+        <a class="product-source" target="_blank" rel="noopener" hidden>View Tesco nutrition label</a>
       </div>
     </div>
     <fieldset class="custom" hidden>
@@ -50,9 +51,18 @@ function readMeal() {
     const custom = row.querySelector('.custom');
     custom.hidden = choice !== 'custom';
     custom.disabled = custom.hidden;
+    const source = row.querySelector('.product-source');
+    const preset = menu[categories[index]][Number(choice)];
+    source.hidden = !preset;
+    if (preset) {
+      source.href = preset.source;
+      source.setAttribute('aria-label', `View Tesco nutrition label for ${preset.name}`);
+    } else {
+      source.removeAttribute('href');
+    }
     if (choice === 'none') continue;
-    if (choice !== 'custom') {
-      foods.push(menu[categories[index]][Number(choice)]);
+    if (preset) {
+      foods.push(preset);
       continue;
     }
     const inputs = [...custom.querySelectorAll('input')];

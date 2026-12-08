@@ -9,29 +9,26 @@ export const nutrients = [
   ['sugars', 'Total sugars', 'g'],
 ];
 
-const item = (name, values) => ({
+const item = (name, productId, values) => ({
   name,
+  source: `https://www.tesco.com/groceries/en-GB/products/${productId}`,
   ...Object.fromEntries(nutrients.map(([key], index) => [key, values[index]])),
 });
 
 export const menu = {
   Main: [
-    item('Chicken & avocado sandwich', [445, 26, 45, 17, 6, 3, 1.45, 5]),
-    item('Falafel & hummus wrap', [480, 15, 61, 19, 9, 2.8, 1.3, 6]),
-    item('Tuna salad bowl', [310, 27, 27, 10, 5, 2, 1.2, 4]),
-    item('Cheddar & tomato baguette', [545, 22, 65, 22, 4, 11, 2.1, 6]),
+    item('Tesco Chicken Bacon & Lettuce Sandwich', 253524684, [421, 28.7, 45, 13.3, 3, 3.6, 1.47, 3]),
+    item('Tesco Egg & Cress Sandwich', 257328680, [354, 16.9, 46.4, 10.4, 3.1, 2.5, 1.49, 2.2]),
+    item('Tesco Chicken Bacon & Stuffing Sandwich', 278100024, [447, 27.1, 50.3, 14.3, 4.2, 3.2, 1.65, 3.8]),
   ],
   Snack: [
-    item('Apple slices', [65, 0.3, 16, 0.2, 2.8, 0, 0, 13]),
-    item('Sea salt crisps', [155, 2, 16, 9, 1.2, 0.8, 0.4, 0.5]),
-    item('Greek yoghurt', [120, 13, 8, 4, 0, 2.5, 0.15, 7]),
-    item('Mixed nuts', [195, 6, 5, 17, 2.5, 2, 0.05, 1.5]),
+    item('Propercorn Sweet & Salty Popcorn 30g', 274110433, [139, 2.3, 17, 6.1, 3.8, 0.5, 0.2, 3.4]),
+    item('Skips Prawn Cocktail Grab Bag 35g', 311211511, [189, 1.8, 20, 11, 0.5, 1, 0.77, 2.3]),
   ],
   Drink: [
-    item('Sparkling water', [0, 0, 0, 0, 0, 0, 0, 0]),
-    item('Orange juice', [110, 1, 25, 0, 0.3, 0, 0, 22]),
-    item('Chocolate milk', [210, 12, 30, 5, 0.5, 3, 0.3, 26]),
-    item('Unsweetened iced tea', [5, 0, 1, 0, 0, 0, 0.02, 0]),
+    item('Evian Still Water 500ml', 252168830, [0, 0, 0, 0, 0, 0, 0, 0]),
+    item('Diet Coke 500ml', 258458339, [2, 0, 0, 0, 0, 0, 0, 0]),
+    item('Innocent Mango & Passion Fruit Smoothie 250ml', 253845275, [127.5, 0, 30, 0, 3, 0, 0, 25]),
   ],
 };
 

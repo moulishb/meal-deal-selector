@@ -108,3 +108,11 @@ footer { padding: 24px 0; color: var(--muted); font-size: 12px; }
 @media (prefers-reduced-motion: reduce) {
   .track div { transition: none; }
 }
+
+.product-source {
+  display: inline-block;
+  margin-top: 5px;
+  color: var(--green);
+  font-size: 12px;
+  text-underline-offset: 2px;
+}
